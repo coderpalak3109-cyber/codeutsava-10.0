@@ -6,16 +6,16 @@
 
 ## Personal Information
 
-| Field                 | Details                      |
-| --------------------- | ---------------------------- |
-| **Full Name**         | Palak Soni                   |
-| **Branch**            | Computer Science Engineering |
-| **Mobile Number**     | 9770895313                   |
-| **Email**             | sonipalak3109@gmail.com      |
-| **Live Project Link** |                              |
-| **Demo Video Link**   |                              |
+| Field                 | Details                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| **Full Name**         | Palak Soni                                                                           |
+| **Branch**            | Computer Science Engineering                                                         |
+| **Mobile Number**     | 9770895313                                                                           |
+| **Email**             | sonipalak3109@gmail.com                                                              |
+| **Live Project Link** |                                                                                      |
+| **Demo Video Link**   | https://drive.google.com/drive/folders/1wwmsThn2B1Hy0cu0yxkG8hsDCPmSEWuj?usp=sharing |
 
----
+---Will Modify video link with updations soon
 
 ## Project Overview
 
