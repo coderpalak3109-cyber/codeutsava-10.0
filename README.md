@@ -6,14 +6,14 @@
 
 ## Personal Information
 
-| Field | Details |
-|-------|---------|
-| **Full Name** | _[Your Full Name]_ |
-| **Branch** | _[Your Branch]_ |
-| **Mobile Number** | _[Your Mobile Number]_ |
-| **Email** | _[Your Email]_ |
-| **Live Project Link** | _[Deployment URL]_ |
-| **Demo Video Link** | _[Demo Video URL]_ |
+| Field                 | Details                      |
+| --------------------- | ---------------------------- |
+| **Full Name**         | Palak Soni                   |
+| **Branch**            | Computer Science Engineering |
+| **Mobile Number**     | 9770895313                   |
+| **Email**             | sonipalak3109@gmail.com      |
+| **Live Project Link** |                              |
+| **Demo Video Link**   |                              |
 
 ---
 
@@ -40,16 +40,17 @@ The website communicates that technological innovation and environmental respons
 - **CSS** — Styling with custom design system
 - **GSAP** — Intro and hero entrance animations
 - **Canvas API** — Interactive ecosystem visuals
+- **Adobe Firefly** - For innovative visuals
 
 ## Features
 
-- **Intro Screen** — Animated particle network forming into ecosystem, cinematic reveal with skip option (~3s)
+<!-- - **Intro Screen** — Animated particle network forming into ecosystem, cinematic reveal with skip option (~3s)
 - **Hero Section** — Cursor-responsive digital ecosystem canvas with staggered text entrance
 - **Navigation** — Fixed navbar with active section indicator and mobile menu
 - **About, Sponsors, Timeline, Guidelines, FAQ** — Complete content sections
 - **Eco Mode** — Toggle to reduce particle count, animation intensity, and visual effects
 - **Accessibility** — `prefers-reduced-motion` support, keyboard navigation, focus states
-- **Responsive Design** — Intentional layouts for desktop, tablet, and mobile
+- **Responsive Design** — Intentional layouts for desktop, tablet, and mobile -->
 
 ## Getting Started
 
@@ -82,7 +83,3 @@ src/
 ├── main.jsx          # Entry point
 └── index.css         # Design system and global styles
 ```
-
-## License
-
-This project is created for the CodeUtsava 10.0 frontend technical recruitment task.
