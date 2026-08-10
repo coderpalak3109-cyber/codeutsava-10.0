@@ -55,12 +55,43 @@ export function initScrollAnimations(isLowEffects) {
    * =====================================================
    */
 
+  /*
+   * IMPORTANT:
+   * Keep the About section itself visible.
+   * The content will animate INTO view instead of
+   * remaining hidden if ScrollTrigger starts late.
+   */
+
+  gsap.set(".about", {
+    opacity: 1,
+    visibility: "visible",
+  });
+
+  gsap.set(
+    ".about-header, .about-visual-stage, .about-text p, .about-stat",
+    {
+      opacity: 1,
+      visibility: "visible",
+    }
+  );
+
+  /*
+   * About visual entrance
+   */
+
   const aboutVisual = gsap.from(".about-visual-stage", {
     opacity: 0,
-    scale: 0.92,
-    y: 40,
+    scale: 0.94,
+    y: 35,
     duration: 1,
     ease: "power3.out",
+
+    /*
+     * Prevent GSAP from applying the FROM state
+     * immediately before ScrollTrigger activates.
+     */
+    immediateRender: false,
+
     scrollTrigger: {
       trigger: ".about",
       start: "top 72%",
@@ -72,6 +103,8 @@ export function initScrollAnimations(isLowEffects) {
 
   /*
    * About visual transformation
+   *
+   * Circuit → Efficiency → Green Tech
    */
 
   gsap.set(".about-transform--circuit", {
@@ -141,6 +174,14 @@ export function initScrollAnimations(isLowEffects) {
       duration: 0.7,
       stagger: 0.09,
       ease: "power3.out",
+
+      /*
+       * IMPORTANT:
+       * Don't hide the About content before its
+       * ScrollTrigger becomes active.
+       */
+      immediateRender: false,
+
       scrollTrigger: {
         trigger: ".about-grid",
         start: "top 78%",
@@ -150,6 +191,16 @@ export function initScrollAnimations(isLowEffects) {
   );
 
   addTrigger(aboutContent.scrollTrigger);
+
+  /*
+   * Refresh after the cinematic intro so that
+   * ScrollTrigger calculates the About position
+   * correctly.
+   */
+
+  requestAnimationFrame(() => {
+    ScrollTrigger.refresh();
+  });
 
   /*
    * =====================================================
