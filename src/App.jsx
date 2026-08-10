@@ -1,9 +1,13 @@
-import { useState, useCallback, useEffect } from "react";
+import { useEffect } from "react";
 
-import { EcoModeProvider, useEcoMode } from "./context/EcoModeContext";
+import {
+  EcoModeProvider,
+  useEcoMode,
+} from "./context/EcoModeContext";
 
 import CinematicIntro from "./components/CinematicIntro";
-import IntroScreen from "./components/IntroScreen";
+import SiteAtmosphere from "./components/SiteAtmosphere";
+
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -16,44 +20,36 @@ import Footer from "./components/Footer";
 
 import { initScrollAnimations } from "./animations/scrollAnimations";
 
-function AppContent() {
-  const [introComplete, setIntroComplete] = useState(false);
 
+function AppContent() {
   const { isLowEffects } = useEcoMode();
 
-  const handleIntroComplete = useCallback(() => {
-    setIntroComplete(true);
-  }, []);
-
   useEffect(() => {
-    if (!introComplete) return undefined;
-
     const cleanup = initScrollAnimations(isLowEffects);
 
     return cleanup;
-  }, [introComplete, isLowEffects]);
+  }, [isLowEffects]);
 
   return (
     <>
-      {/* -----------------------------------------
-          CINEMATIC INTRO
-      ----------------------------------------- */}
+      {/* =========================================
+          CINEMATIC FIREFLY INTRO
+      ========================================= */}
 
       <CinematicIntro />
 
-      {/* -----------------------------------------
-          EXISTING INTRO SCREEN
-          Keep this only if your project already
-          uses it as part of the original flow.
-      ----------------------------------------- */}
 
-      {!introComplete && (
-        <IntroScreen onComplete={handleIntroComplete} />
-      )}
+      {/* =========================================
+          GREEN COMPUTING BACKGROUND
+          For sections AFTER the intro
+      ========================================= */}
 
-      {/* -----------------------------------------
+      <SiteAtmosphere />
+
+
+      {/* =========================================
           MAIN WEBSITE
-      ----------------------------------------- */}
+      ========================================= */}
 
       <main>
         <Navbar />
@@ -78,6 +74,7 @@ function AppContent() {
   );
 }
 
+
 function App() {
   return (
     <EcoModeProvider>
@@ -85,5 +82,6 @@ function App() {
     </EcoModeProvider>
   );
 }
+
 
 export default App;

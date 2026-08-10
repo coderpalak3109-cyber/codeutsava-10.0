@@ -11,122 +11,113 @@ export default function CinematicIntro() {
   const videoOneRef = useRef(null);
   const videoTwoRef = useRef(null);
 
+  const contentRef = useRef(null);
   const logoRef = useRef(null);
   const taglineRef = useRef(null);
   const hintRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // ==========================================
-      // INITIAL VIDEO STATES
-      // ==========================================
+      /* =========================================
+         INITIAL VIDEO STATES
+      ========================================= */
 
       gsap.set(videoOneRef.current, {
         opacity: 1,
-        scale: 1,
+        scale: 1.06,
       });
 
       gsap.set(videoTwoRef.current, {
         opacity: 0,
-        scale: 1.03,
+        scale: 1.04,
       });
 
-      // ==========================================
-      // TEXT ENTERS ONCE
-      // THEN STAYS VISIBLE
-      // ==========================================
+      /* =========================================
+         TEXT INITIAL STATE
+         TEXT WILL STAY VISIBLE
+      ========================================= */
 
-      gsap.fromTo(
-        logoRef.current,
-        {
-          opacity: 0,
-          y: 25,
-          letterSpacing: "0.30em",
-        },
-        {
-          opacity: 1,
-          y: 0,
-          letterSpacing: "0.18em",
-          duration: 1.5,
-          delay: 0.7,
-          ease: "power3.out",
-        }
-      );
+      gsap.set(contentRef.current, {
+        opacity: 1,
+      });
 
-      gsap.fromTo(
-        taglineRef.current,
-        {
-          opacity: 0,
-          y: 18,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1.2,
-          delay: 1.1,
-          ease: "power3.out",
-        }
-      );
+      gsap.set(logoRef.current, {
+        opacity: 0,
+        y: 20,
+      });
 
-      gsap.fromTo(
-        hintRef.current,
-        {
-          opacity: 0,
-          y: 10,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.9,
-          delay: 1.8,
-          ease: "power2.out",
-        }
-      );
+      gsap.set(taglineRef.current, {
+        opacity: 0,
+        y: 15,
+      });
 
-      // ==========================================
-      // CINEMATIC SCROLL
-      // ==========================================
+      gsap.set(hintRef.current, {
+        opacity: 0,
+      });
 
-      const sequence = gsap.timeline({
+      /* =========================================
+         TEXT ENTRANCE
+      ========================================= */
+
+      gsap.to(logoRef.current, {
+        opacity: 1,
+        y: 0,
+        duration: 1.5,
+        delay: 0.7,
+        ease: "power3.out",
+      });
+
+      gsap.to(taglineRef.current, {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        delay: 1.05,
+        ease: "power3.out",
+      });
+
+      gsap.to(hintRef.current, {
+        opacity: 1,
+        duration: 0.9,
+        delay: 1.8,
+        ease: "power2.out",
+      });
+
+      /* =========================================
+         CINEMATIC SCROLL
+      ========================================= */
+
+      const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: introRef.current,
-
           start: "top top",
-
-          // Long cinematic experience
-          end: "+=2200",
-
+          end: "+=2000",
           scrub: 1.2,
-
           pin: true,
-
           anticipatePin: 1,
-
-          invalidateOnRefresh: true,
         },
       });
 
-      // ==========================================
-      // PHASE 1
-      // FIRST FIREFLY VIDEO
-      // ==========================================
+      /* =========================================
+         PHASE 1
+         FIRST VIDEO
+      ========================================= */
 
-      sequence.to(
+      timeline.to(
         videoOneRef.current,
         {
-          scale: 1.08,
+          scale: 1.10,
           duration: 0.30,
           ease: "none",
         },
         0
       );
 
-      // ==========================================
-      // PHASE 2
-      // SECOND FIREFLY VIDEO ENTERS
-      // ==========================================
+      /* =========================================
+         PHASE 2
+         SECOND FIREFLY VIDEO ENTERS
+      ========================================= */
 
-      sequence.to(
+      timeline.to(
         videoTwoRef.current,
         {
           opacity: 0.45,
@@ -134,31 +125,31 @@ export default function CinematicIntro() {
           duration: 0.25,
           ease: "none",
         },
-        0.25
+        0.24
       );
 
-      // ==========================================
-      // PHASE 3
-      // FIRST VIDEO LEAVES
-      // ==========================================
+      /* =========================================
+         PHASE 3
+         FIRST VIDEO FADES
+      ========================================= */
 
-      sequence.to(
+      timeline.to(
         videoOneRef.current,
         {
           opacity: 0,
-          scale: 1.12,
+          scale: 1.14,
           duration: 0.22,
           ease: "none",
         },
         0.42
       );
 
-      // ==========================================
-      // PHASE 4
-      // SECOND VIDEO BECOMES DOMINANT
-      // ==========================================
+      /* =========================================
+         PHASE 4
+         SECOND VIDEO BECOMES MAIN VIDEO
+      ========================================= */
 
-      sequence.to(
+      timeline.to(
         videoTwoRef.current,
         {
           opacity: 1,
@@ -169,100 +160,87 @@ export default function CinematicIntro() {
         0.42
       );
 
-      // ==========================================
-      // PHASE 5
-      // SECOND VIDEO SLOW CINEMATIC ZOOM
-      // ==========================================
+      /* =========================================
+         PHASE 5
+         SLOW CINEMATIC MOVEMENT
+      ========================================= */
 
-      sequence.to(
+      timeline.to(
         videoTwoRef.current,
         {
           scale: 1.10,
-          opacity: 0.92,
-          duration: 0.40,
+          opacity: 0.95,
+          duration: 0.38,
           ease: "none",
         },
-        0.65
+        0.64
       );
 
-      // ==========================================
-      // IMPORTANT
-      //
-      // NO TEXT FADE OUT HERE.
-      //
-      // The CodeUtsava heading and tagline remain
-      // visible throughout the entire cinematic
-      // video sequence.
-      // ==========================================
+      /* =========================================
+         IMPORTANT:
+         DO NOT FADE THE TEXT OUT.
+         
+         The text remains in front of the video.
+      ========================================= */
 
-      // Give the text only a very subtle movement
-      // so it feels cinematic without disappearing.
-
-      sequence.to(
+      timeline.to(
         logoRef.current,
         {
           y: -5,
-          duration: 0.5,
+          duration: 0.35,
           ease: "none",
         },
-        0.55
+        0.60
       );
 
-      sequence.to(
+      timeline.to(
         taglineRef.current,
         {
           y: -3,
-          duration: 0.5,
+          duration: 0.35,
           ease: "none",
         },
-        0.55
+        0.60
       );
 
-      // ==========================================
-      // PHASE 6
-      // FINAL CINEMATIC MOMENT
-      //
-      // VIDEO STILL VISIBLE
-      // TEXT STILL VISIBLE
-      // ==========================================
+      /* =========================================
+         PHASE 6
+         FINAL CINEMATIC ZOOM
+      ========================================= */
 
-      sequence.to(
+      timeline.to(
         videoTwoRef.current,
         {
-          scale: 1.14,
+          scale: 1.15,
           opacity: 0.88,
-          duration: 0.30,
+          duration: 0.28,
           ease: "none",
         },
-        0.78
+        0.82
       );
 
-      // ==========================================
-      // KEEP EVERYTHING STABLE UNTIL THE END
-      // ==========================================
+      /*
+        IMPORTANT:
+        There is NO opacity: 0 animation on
+        logoRef or taglineRef here.
+        
+        They remain visible for the entire
+        cinematic experience.
+      */
 
-      sequence.to(
-        videoTwoRef.current,
+      timeline.to(
+        hintRef.current,
         {
-          scale: 1.16,
-          opacity: 0.82,
-          duration: 0.18,
+          opacity: 0,
+          duration: 0.10,
           ease: "none",
         },
-        0.90
+        0.86
       );
 
-      // ==========================================
-      // NO TEXT FADE.
-      //
-      // When the pinned cinematic section ends,
-      // the entire intro naturally leaves the screen.
-      // ==========================================
     }, introRef);
 
-    return () => {
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -270,9 +248,7 @@ export default function CinematicIntro() {
       ref={introRef}
       className="cinematic-intro"
     >
-      {/* ==========================================
-          FIRST FIREFLY VIDEO
-      ========================================== */}
+      {/* FIRST FIREFLY VIDEO */}
 
       <video
         ref={videoOneRef}
@@ -285,9 +261,7 @@ export default function CinematicIntro() {
         preload="auto"
       />
 
-      {/* ==========================================
-          SECOND FIREFLY VIDEO
-      ========================================== */}
+      {/* SECOND FIREFLY VIDEO */}
 
       <video
         ref={videoTwoRef}
@@ -300,18 +274,16 @@ export default function CinematicIntro() {
         preload="auto"
       />
 
-      {/* ==========================================
-          CINEMATIC VIGNETTE
-      ========================================== */}
+      {/* GLOW */}
 
       <div className="cinematic-vignette" />
 
-      {/* ==========================================
-          CODEUTSAVA FOREGROUND
-      ========================================== */}
+      {/* TEXT */}
 
-      <div className="cinematic-content">
-
+      <div
+        ref={contentRef}
+        className="cinematic-content"
+      >
         <div
           ref={logoRef}
           className="codeutsava-mark"
@@ -327,22 +299,17 @@ export default function CinematicIntro() {
           <br />
           <strong>SUSTAINABLY.</strong>
         </div>
-
       </div>
 
-      {/* ==========================================
-          ENTER INDICATOR
-      ========================================== */}
+      {/* ENTER INDICATOR */}
 
       <div
         ref={hintRef}
         className="intro-enter"
       >
         <span>ENTER THE EXPERIENCE</span>
-
         <div className="intro-enter-line" />
       </div>
-
     </section>
   );
 }
