@@ -12,9 +12,9 @@
 | **Branch**            | Computer Science Engineering                                                         |
 | **Mobile Number**     | 9770895313                                                                           |
 | **Email**             | sonipalak3109@gmail.com                                                              |
-                                                                                      
+                                                                                  
 | **Demo Video Link**   | https://drive.google.com/file/d/1k0H_x9kN_ZDnF-1Y_yUFDhw7a7hZ9uVK/view?usp=sharing |
-
+  **Live Project Link** |  https://codeutsava-10-0-gamma.vercel.app/
 ---
 ## Project Overview
 
