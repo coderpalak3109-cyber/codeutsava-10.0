@@ -37,27 +37,54 @@ export const siteContent = {
     message: 'INNOVATION SHOULD HAVE A FUTURE.',
   },
 
-  sponsors: {
-    title: 'Ecosystem Partners',
-    subtitle: 'Nodes in our network powering the carnival of code',
-    tiers: [
-      {
-        tier: 'Title Sponsor',
-        sponsors: [{ name: 'LIC India', description: 'Trust and security supporting innovation' }],
-      },
-      {
-        tier: 'Sponsors',
-        sponsors: [
-          { name: 'GK TMT', description: 'Strength and resilience in every build' },
-          { name: 'CodePlayers', description: 'Empowering the next generation of coders' },
-        ],
-      },
-      {
-        tier: 'Upskilling Partner',
-        sponsors: [{ name: 'TLE Eliminators', description: 'Level up your competitive programming' }],
-      },
-    ],
-  },
+ sponsors: {
+  title: 'Ecosystem Partners',
+  subtitle: 'Nodes in our network powering the carnival of code',
+
+  tiers: [
+    {
+      tier: 'Title Sponsor',
+
+      sponsors: [
+        {
+          name: 'LIC India',
+          description: 'Trust and security supporting innovation',
+          logo: '/assets/images/LIC.avif',
+        },
+      ],
+    },
+
+    {
+      tier: 'Sponsors',
+
+      sponsors: [
+        {
+          name: 'GK TMT',
+          description: 'Strength and resilience in every build',
+          logo: '/assets/images/GK-TMT.jpg',
+        },
+
+        {
+          name: 'CodePlayers',
+          description: 'Empowering the next generation of coders',
+          logo: '/assets/images/algo.jpg',
+        },
+      ],
+    },
+
+    {
+      tier: 'Upskilling Partner',
+
+      sponsors: [
+        {
+          name: 'TLE Eliminators',
+          description: 'Level up your competitive programming',
+          logo: '/assets/images/TLEleiminators.jpg',
+        },
+      ],
+    },
+  ],
+},
 
   timeline: {
     title: 'Event Timeline',

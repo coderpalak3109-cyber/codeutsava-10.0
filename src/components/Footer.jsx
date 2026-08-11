@@ -2,176 +2,135 @@ import { siteContent } from "../data/content";
 import { scrollToSection } from "../utils/scrollTo";
 
 export default function Footer() {
-  const handleBackToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
   return (
-    <footer className="footer">
+    <footer className="cu9-footer">
 
-      {/* Ambient green energy */}
-      <div className="footer-energy" aria-hidden="true">
-        <div className="footer-energy-orb footer-energy-orb-1" />
-        <div className="footer-energy-orb footer-energy-orb-2" />
-        <div className="footer-energy-line footer-energy-line-1" />
-        <div className="footer-energy-line footer-energy-line-2" />
-      </div>
+      {/* Ambient background */}
+      <div className="cu9-footer-glow cu9-footer-glow-one" />
+      <div className="cu9-footer-glow cu9-footer-glow-two" />
 
-      <div className="footer-grid container">
+      {/* =================================================
+          MAIN FOOTER
+      ================================================== */}
+      <div className="cu9-footer-main container">
 
-        {/* =================================================
-            BRAND / INSTITUTE
-        ================================================== */}
-        <div className="footer-brand">
+        {/* LEFT — LOGOS + INSTITUTE */}
+        <div className="cu9-footer-institute">
 
-          <button
-            className="footer-logo"
-            onClick={() => scrollToSection("hero")}
-            type="button"
-            aria-label="Back to CodeUtsava home"
-          >
-            <span className="footer-logo-main">
-              {siteContent.brand.name}
-            </span>
+          <div className="cu9-footer-logos">
 
-            <span className="footer-logo-version">
-              {siteContent.brand.version}
-            </span>
-          </button>
-
-          <p className="footer-tagline">
-            {siteContent.brand.tagline}
-          </p>
-
-          <div className="footer-institute">
-
-            {/* NIT Raipur Logo */}
-            <div className="footer-institute-mark">
+            {/* NIT Raipur */}
+            <div className="cu9-footer-logo-box">
               <img
                 src="/assets/images/nitrr_new_logo_new.png"
                 alt="NIT Raipur"
-                className="footer-nit-logo"
               />
             </div>
 
-            <div>
-              <h3>{siteContent.footer.org}</h3>
-
-              <p>{siteContent.footer.institute}</p>
-
-              <p>{siteContent.footer.location}</p>
-            </div>
+            {/* CodeUtsava */}
+            <button
+              className="cu9-footer-code-logo"
+              onClick={() => scrollToSection("hero")}
+              type="button"
+            >
+              <span>CODEUTSAVA</span>
+              <small>10.0</small>
+            </button>
 
           </div>
 
-          <p className="footer-description">
-            A celebration of technology, innovation and responsible
-            computing — where ideas connect, evolve and create impact.
-          </p>
+          <div className="cu9-footer-about">
+
+            <h2>ABOUT NIT RAIPUR</h2>
+
+            <p>
+              The institute is committed to the challenging task of
+              developing technical education by preparing seasoned
+              graduates in highly sophisticated fields of engineering
+              and technology.
+            </p>
+
+            <p>
+              CodeUtsava is the flagship technical festival of the
+              Turing Club of Programmers, NIT Raipur.
+            </p>
+
+          </div>
 
         </div>
 
-        {/* =================================================
-            QUICK LINKS
-        ================================================== */}
-        <nav
-          className="footer-nav"
-          aria-label="Footer navigation"
-        >
-          <h3 className="footer-nav-title">
-            Explore
-          </h3>
 
-          <ul>
-            {siteContent.navLinks.map((link) => (
-              <li key={link.id}>
-                <button
-                  className="footer-link"
-                  onClick={() => scrollToSection(link.id)}
-                  type="button"
-                >
-                  <span>{link.label}</span>
-                  <span className="footer-link-arrow">↗</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {/* RIGHT — SOCIAL + LINKS */}
+        <div className="cu9-footer-right">
 
-        {/* =================================================
-            CONNECT
-        ================================================== */}
-        <div className="footer-social">
+          {/* Social links */}
+          <div className="cu9-footer-social">
 
-          <h3 className="footer-nav-title">
-            Connect
-          </h3>
-
-          <p className="footer-connect-text">
-            Follow CodeUtsava for updates, announcements
-            and everything happening around the festival.
-          </p>
-
-          <div className="footer-social-links">
             {siteContent.footer.links.map((link) => (
               <a
                 key={link.label}
-                className="footer-social-link"
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={link.label}
               >
-                <span>{link.label}</span>
-                <span>↗</span>
+                {link.label}
               </a>
             ))}
+
           </div>
 
+          <p className="cu9-footer-social-text">
+            Follow us for updates
+          </p>
+
+
+          {/* Quick links */}
+          <nav className="cu9-footer-links">
+
+            {siteContent.navLinks.map((link) => (
+              <button
+                key={link.id}
+                type="button"
+                onClick={() => scrollToSection(link.id)}
+              >
+                {link.label}
+              </button>
+            ))}
+
+          </nav>
+
         </div>
 
       </div>
 
-      {/* =================================================
-          FOOTER ACTION BAR
-      ================================================== */}
-      <div className="footer-action-bar container">
-
-        <button
-          className="footer-back-top"
-          onClick={handleBackToTop}
-          type="button"
-        >
-          <span className="footer-back-top-icon">↑</span>
-          <span>Back to top</span>
-        </button>
-
-        <div className="footer-location">
-          <span className="footer-location-dot" />
-          <span>{siteContent.footer.location}</span>
-        </div>
-
-      </div>
 
       {/* =================================================
-          BOTTOM
+          FOOTER BAR
       ================================================== */}
-      <div className="footer-bottom container">
+      <div className="cu9-footer-bar container">
 
         <p>
-          © {new Date().getFullYear()}{" "}
-          {siteContent.brand.name}. All rights reserved.
+          Architected with{" "}
+          <span className="cu9-heart">♥</span>{" "}
+          by TCP Team
         </p>
 
-        <p className="footer-motto">
-          {siteContent.brand.motto}
-        </p>
+        <button
+          type="button"
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            })
+          }
+          className="cu9-back-top"
+        >
+          Back to Top ↑
+        </button>
 
-        <p className="footer-credit">
-          Crafted with <span>♥</span> by TCP Team
+        <p className="cu9-footer-location">
+          ● {siteContent.footer.location}
         </p>
 
       </div>
