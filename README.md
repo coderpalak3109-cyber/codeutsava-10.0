@@ -12,11 +12,10 @@
 | **Branch**            | Computer Science Engineering                                                         |
 | **Mobile Number**     | 9770895313                                                                           |
 | **Email**             | sonipalak3109@gmail.com                                                              |
-| **Live Project Link** |                                                                                      |
-| **Demo Video Link**   | https://drive.google.com/drive/folders/1wwmsThn2B1Hy0cu0yxkG8hsDCPmSEWuj?usp=sharing |
+                                                                                      |
+| **Demo Video Link**   | https://drive.google.com/file/d/1k0H_x9kN_ZDnF-1Y_yUFDhw7a7hZ9uVK/view?usp=sharing |
 
----Will Modify video link with updations soon
-
+---
 ## Project Overview
 
 CodeUtsava 10.0 is a redesigned website for the annual technical festival of the Turing Club of Programmers, NIT Raipur. This project focuses on creating an immersive Intro Screen and Hero Section with a sustainability × green computing theme, while maintaining all essential festival information sections.
